@@ -1,4 +1,3 @@
-
 console.log("script.js started");
 
 const gameList = document.getElementById("game-list");
