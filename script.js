@@ -1,28 +1,15 @@
 
 console.log("script.js started");
 
-const gameList =
-    document.getElementById("game-list");
-
-const newLaunchSection =
-    document.getElementById("new-launch-section");
-
-const newLaunchCard =
-    document.getElementById("new-launch-card");
-
-const yonoHeading =
-    document.getElementById("yono-heading");
-
-const othersExtra =
-    document.getElementById("others-extra");
-
-const bannerTrack =
-    document.getElementById("banner-track");
+const gameList = document.getElementById("game-list");
+const newLaunchSection = document.getElementById("new-launch-section");
+const newLaunchCard = document.getElementById("new-launch-card");
+const yonoHeading = document.getElementById("yono-heading");
+const othersExtra = document.getElementById("others-extra");
+const bannerTrack = document.getElementById("banner-track");
 
 let allGames = [];
-
 let currentCategory = "yono";
-
 let currentBanner = 0;
 
 
@@ -34,23 +21,21 @@ const numberStyle = document.createElement("style");
 
 numberStyle.textContent = `
 
+/* Desktop: original logo size */
 .game-logo-number-wrap {
-    position: relative !important;
-    width: 64px;
-    height: 64px;
-    min-width: 64px;
+    position: relative;
+    width: 130px;
+    height: 130px;
+    min-width: 0;
     flex-shrink: 0;
 }
 
-.game-logo-number-wrap .game-logo {
-    width: 100%;
-    height: 100%;
-}
+/* Do not override original .game-logo dimensions */
 
 .game-number {
     position: absolute;
     top: -13px;
-    left: -7px;
+    left: -10px;
     min-width: 27px;
     height: 27px;
     padding: 0 5px;
@@ -66,6 +51,25 @@ numberStyle.textContent = `
     z-index: 10;
     border: 2px solid #ff1010;
     line-height: 1;
+    pointer-events: none;
+}
+
+/* Mobile: match original 42px logo */
+@media (max-width: 768px) {
+    .game-logo-number-wrap {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+}
+
+/* Small mobile: match original 38px logo */
+@media (max-width: 380px) {
+    .game-logo-number-wrap {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
 }
 
 `;
@@ -78,17 +82,13 @@ document.head.appendChild(numberStyle);
 /* ============================= */
 
 function showMessage(message) {
-
     if (gameList) {
-
         gameList.innerHTML = `
             <div class="message">
                 ${message}
             </div>
         `;
-
     }
-
 }
 
 
@@ -98,13 +98,8 @@ function showMessage(message) {
 
 if (!window.supabase) {
 
-    console.error(
-        "Supabase library load nahi hui."
-    );
-
-    showMessage(
-        "Supabase library load nahi hui."
-    );
+    console.error("Supabase library load nahi hui.");
+    showMessage("Supabase library load nahi hui.");
 
 } else {
 
@@ -156,9 +151,7 @@ if (!window.supabase) {
             });
 
         const index = categoryGames.findIndex(item => {
-
             return String(item.id) === String(game.id);
-
         });
 
         return index >= 0 ? index + 1 : "";
@@ -196,9 +189,7 @@ if (!window.supabase) {
             String(game.playstore_link || "").trim();
 
         if (!gameLink) {
-
             gameLink = "#";
-
         }
 
         const card =
@@ -270,22 +261,13 @@ if (!window.supabase) {
                 <div class="game-meta">
 
                     <span>
-
-                        <span class="star">
-                            ★
-                        </span>
-
+                        <span class="star">★</span>
                         ${rating}
-
                     </span>
 
-                    <span class="separator">
-                        |
-                    </span>
+                    <span class="separator">|</span>
 
-                    <span>
-                        ${size}
-                    </span>
+                    <span>${size}</span>
 
                 </div>
 
@@ -294,7 +276,6 @@ if (!window.supabase) {
         `;
 
         return card;
-
     }
 
 
@@ -304,30 +285,20 @@ if (!window.supabase) {
 
     function showNewLaunch() {
 
-        if (
-            !newLaunchSection ||
-            !newLaunchCard
-        ) {
-
+        if (!newLaunchSection || !newLaunchCard) {
             return;
-
         }
 
         const newLaunchGame =
             allGames.find(game => {
-
                 return game.is_new_launch === true;
-
             });
 
         newLaunchCard.innerHTML = "";
 
         if (!newLaunchGame) {
-
             newLaunchSection.style.display = "none";
-
             return;
-
         }
 
         newLaunchSection.style.display = "block";
@@ -336,7 +307,6 @@ if (!window.supabase) {
             createGameCard(newLaunchGame);
 
         newLaunchCard.appendChild(card);
-
     }
 
 
@@ -357,39 +327,24 @@ if (!window.supabase) {
 
             .select("*")
 
-            .eq(
-                "is_visible",
-                true
-            )
+            .eq("is_visible", true)
 
-            .order(
-                "sort_order",
-                {
-                    ascending: true
-                }
-            )
+            .order("sort_order", {
+                ascending: true
+            })
 
-            .order(
-                "id",
-                {
-                    ascending: true
-                }
-            );
+            .order("id", {
+                ascending: true
+            });
 
 
         if (error) {
 
-            console.error(
-                "Supabase Error:",
-                error
-            );
+            console.error("Supabase Error:", error);
 
-            showMessage(
-                "Games load nahi ho rahe."
-            );
+            showMessage("Games load nahi ho rahe.");
 
             return;
-
         }
 
         allGames = data || [];
@@ -397,7 +352,6 @@ if (!window.supabase) {
         showNewLaunch();
 
         showGames(currentCategory);
-
     }
 
 
@@ -418,27 +372,18 @@ if (!window.supabase) {
 
         /* BUTTON ACTIVE */
 
-        if (
-            yonoButton &&
-            othersButton
-        ) {
+        if (yonoButton && othersButton) {
 
             yonoButton.classList.remove("active");
-
             othersButton.classList.remove("active");
 
             if (category === "yono") {
-
                 yonoButton.classList.add("active");
-
             }
 
             if (category === "others") {
-
                 othersButton.classList.add("active");
-
             }
-
         }
 
 
@@ -450,7 +395,6 @@ if (!window.supabase) {
                 category === "others"
                 ? "block"
                 : "none";
-
         }
 
 
@@ -462,7 +406,6 @@ if (!window.supabase) {
                 category === "yono"
                 ? "block"
                 : "none";
-
         }
 
 
@@ -477,7 +420,6 @@ if (!window.supabase) {
                     .toLowerCase();
 
                 return gameCategory === category;
-
             });
 
 
@@ -488,12 +430,10 @@ if (!window.supabase) {
             );
 
             return;
-
         }
 
 
         gameList.innerHTML = "";
-
 
         games.forEach(game => {
 
@@ -501,9 +441,7 @@ if (!window.supabase) {
                 createGameCard(game);
 
             gameList.appendChild(card);
-
         });
-
     }
 
 
@@ -516,15 +454,9 @@ if (!window.supabase) {
 
     if (yonoButton) {
 
-        yonoButton.addEventListener(
-            "click",
-            () => {
-
-                showGames("yono");
-
-            }
-        );
-
+        yonoButton.addEventListener("click", () => {
+            showGames("yono");
+        });
     }
 
 
@@ -537,15 +469,9 @@ if (!window.supabase) {
 
     if (othersButton) {
 
-        othersButton.addEventListener(
-            "click",
-            () => {
-
-                showGames("others");
-
-            }
-        );
-
+        othersButton.addEventListener("click", () => {
+            showGames("others");
+        });
     }
 
 
@@ -558,59 +484,48 @@ if (!window.supabase) {
 
     if (searchInput) {
 
-        searchInput.addEventListener(
-            "input",
-            () => {
+        searchInput.addEventListener("input", () => {
 
-                const searchText =
-                    searchInput.value
-                    .trim()
-                    .toLowerCase();
+            const searchText =
+                searchInput.value.trim().toLowerCase();
 
+            const games =
+                allGames.filter(game => {
 
-                const games =
-                    allGames.filter(game => {
+                    const category =
+                        String(game.category || "")
+                        .trim()
+                        .toLowerCase();
 
-                        const category =
-                            String(game.category || "")
-                            .trim()
-                            .toLowerCase();
+                    const name =
+                        String(game.name || "")
+                        .toLowerCase();
 
-                        const name =
-                            String(game.name || "")
-                            .toLowerCase();
-
-                        return (
-                            category === currentCategory &&
-                            name.includes(searchText)
-                        );
-
-                    });
-
-
-                if (games.length === 0) {
-
-                    showMessage("Game nahi mila.");
-
-                    return;
-
-                }
-
-
-                gameList.innerHTML = "";
-
-                games.forEach(game => {
-
-                    const card =
-                        createGameCard(game);
-
-                    gameList.appendChild(card);
-
+                    return (
+                        category === currentCategory &&
+                        name.includes(searchText)
+                    );
                 });
 
-            }
-        );
 
+            if (games.length === 0) {
+
+                showMessage("Game nahi mila.");
+
+                return;
+            }
+
+
+            gameList.innerHTML = "";
+
+            games.forEach(game => {
+
+                const card =
+                    createGameCard(game);
+
+                gameList.appendChild(card);
+            });
+        });
     }
 
 
@@ -621,48 +536,34 @@ if (!window.supabase) {
     function nextBanner() {
 
         if (!bannerTrack) {
-
             return;
-
         }
 
         if (currentCategory !== "others") {
-
             return;
-
         }
 
         const slides =
-            bannerTrack.querySelectorAll(
-                ".banner-slide"
-            );
+            bannerTrack.querySelectorAll(".banner-slide");
 
         if (slides.length <= 1) {
-
             return;
-
         }
 
         currentBanner++;
 
         if (currentBanner >= slides.length) {
-
             currentBanner = 0;
-
         }
 
         bannerTrack.style.transform =
             "translateX(-" +
             (currentBanner * 100) +
             "%)";
-
     }
 
 
-    setInterval(
-        nextBanner,
-        4000
-    );
+    setInterval(nextBanner, 4000);
 
 
     /* ============================= */
@@ -670,7 +571,6 @@ if (!window.supabase) {
     /* ============================= */
 
     loadGames();
-
 }
 
 
@@ -686,14 +586,7 @@ const menuBox =
 
 if (menuBtn && menuBox) {
 
-    menuBtn.addEventListener(
-        "click",
-        () => {
-
-            menuBox.classList.toggle("show");
-
-        }
-    );
-
-                                   }
-        
+    menuBtn.addEventListener("click", () => {
+        menuBox.classList.toggle("show");
+    });
+}
