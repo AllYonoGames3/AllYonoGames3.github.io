@@ -35,14 +35,14 @@ numberStyle.textContent = `
     position: absolute;
     top: -13px;
     left: -10px;
-    min-width: 27px;
-    height: 27px;
+    min-width: 22px;
+    height: 22px;
     padding: 0 5px;
     box-sizing: border-box;
     border-radius: 50%;
     background: #ff1010;
     color: white;
-    font-size: 17px;
+    font-size: 13px;
     font-weight: 900;
     display: flex;
     align-items: center;
